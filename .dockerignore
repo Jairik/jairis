@@ -1,0 +1,8 @@
+.git
+.cursor
+.devcontainer
+random/
+samples
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
