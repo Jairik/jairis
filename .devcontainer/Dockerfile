@@ -1,16 +1,11 @@
-# Dev image: same base stack as deployment, plus build/interactive tools.
-# Uses the host architecture so local development stays fast on x86 machines.
-FROM debian:bookworm-slim
+# Dev container for Raspberry Pi - Emulating the ARM architecture
+FROM --platform=linux/arm64 debian:bookworm
 
-COPY docker/install-runtime.sh docker/install-dev.sh /tmp/
-RUN chmod +x /tmp/install-runtime.sh /tmp/install-dev.sh && \
-    /tmp/install-runtime.sh && \
-    /tmp/install-dev.sh
+# Run the install scripts
+COPY scripts/install-deps.sh /tmp/install-deps.sh
+RUN /tmp/install-deps.sh && rm /tmp/install-deps.sh
 
-ENV ONNXRUNTIME_ROOT=/opt/onnxruntime
-ENV LD_LIBRARY_PATH="/opt/onnxruntime/lib:${LD_LIBRARY_PATH}"
-
-WORKDIR /workspace
-
-# Repo is bind-mounted here by devcontainer.json.
-CMD ["sleep", "infinity"]
+# Development tooling
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends  git ca-certificates curl \
+    && rm -rf /var/lib/apt/lists/*

@@ -1,7 +1,8 @@
 CC ?= cc
 PKG_CONFIG ?= pkg-config
 
-ONNXRUNTIME_ROOT ?=
+# Default matches scripts/install-deps.sh layout under /usr/local.
+ONNXRUNTIME_ROOT ?= /usr/local
 
 CPPFLAGS += -I.
 CFLAGS ?= -O3 -std=c11 -Wall -Wextra -Wpedantic

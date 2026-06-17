@@ -62,3 +62,25 @@ In terms of current specific models:
 ```
 
 However I am still considering using non-bedrock alternatives, like stuff on openrouter, for making it a bit cheaper. I'll probably end up making a large regex ruleset and training a super light classifier, not sure, it just sucks that pretty much every provider is going to use my data somehow.
+
+## Testing
+
+Integration smoke tests live under `tests/` and run with pytest:
+
+```bash
+uv sync
+uv run pytest -v
+```
+
+Requirements:
+
+- **OpenRouter tests** (`tests/availableModels.py`): set `OPENROUTER_API_KEY` in your environment (for example via `.env`). Without it, those tests are skipped.
+- **TTS CLI tests** (`tests/test_tts_cli.py`): need the C toolchain and libraries from `scripts/install-deps.sh`.
+- **TTS synthesis test** (optional): download ONNX model weights into `supertonic3/onnx/`. The test is skipped when weights are missing.
+
+Manual OpenRouter check from the command line:
+
+```bash
+export OPENROUTER_API_KEY=sk-or-...
+uv run python tests/availableModels.py
+```

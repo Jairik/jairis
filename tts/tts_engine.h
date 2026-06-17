@@ -9,7 +9,7 @@ extern "C" {
 #endif
 
 #define JAIRIS_TTS_DEFAULT_MODEL_DIR "supertonic3/onnx"
-#define JAIRIS_TTS_DEFAULT_STYLE_PATH "tts/styles/Big-Black-Dude/Big-Black-Dude.json"
+#define JAIRIS_TTS_DEFAULT_STYLE_PATH "tts/styles/voice-1/voice-1.json"
 #define JAIRIS_TTS_DEFAULT_OUTPUT_DIR "samples"
 #define JAIRIS_TTS_DEFAULT_LANG "en"
 #define JAIRIS_TTS_DEFAULT_TOTAL_STEP 6

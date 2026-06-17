@@ -1,3 +1,5 @@
 **.cursor/
 **.claude/
 **.codex/
+**.o
+**.env
